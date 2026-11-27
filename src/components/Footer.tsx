@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { InstagramIcon, WhatsAppIcon } from "./Icon";
+import { Logo } from "./Logo";
 
 const COPYRIGHT_YEAR = 2026;
 
@@ -10,8 +11,13 @@ export function Footer() {
     <footer className="mt-24 bg-gradient-to-br from-brand to-plum text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="font-serif text-2xl font-bold">{site.name}</p>
-          <p className="font-serif text-petal italic">{site.brand}</p>
+          <div className="flex items-center gap-3">
+            <Logo className="size-12 shrink-0" />
+            <div>
+              <p className="font-serif text-2xl font-bold">{site.name}</p>
+              <p className="font-serif text-petal italic">{site.brand}</p>
+            </div>
+          </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
             {site.role}. Guiding parents of children under 10 through early development, behaviour and nutrition.
           </p>
