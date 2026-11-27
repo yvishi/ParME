@@ -6,11 +6,12 @@ export const site = {
   brand: "Parenting Made Easy",
   role: "Parent & Child Counsellor",
   tagline: "Calm, practical guidance for parents of children under 10.",
-  phone: "+91 91655 06249",
-  phoneHref: "tel:+919165506249",
-  whatsappHref:
-    "https://wa.me/919165506249?text=" +
-    encodeURIComponent("Hi Priti, I'd like to know more about your parenting sessions."),
+  // Phone number hidden from the site for now. To restore, set these back to:
+  //   phone: "+91 91655 06249", phoneHref: "tel:+919165506249",
+  //   whatsappHref: "https://wa.me/919165506249?text=" + encodeURIComponent("Hi Priti, I'd like to know more about your parenting sessions."),
+  phone: "",
+  phoneHref: "",
+  whatsappHref: "",
   instagram: "parentingmadeeasybypriti",
   instagramHref: "https://www.instagram.com/parentingmadeeasybypriti/",
   // TODO(client): add these once available
@@ -20,6 +21,11 @@ export const site = {
   city: "India", // TODO(client): city for the footer / policies
   timezone: "Asia/Kolkata",
 };
+
+// Where "message Priti" buttons point: WhatsApp when a number is set, otherwise Instagram.
+export const contact = site.whatsappHref
+  ? { channel: "WhatsApp" as const, href: site.whatsappHref }
+  : { channel: "Instagram" as const, href: site.instagramHref };
 
 export const credentials = [
   { value: "30+", label: "years in preschool & early childhood education" },
@@ -172,7 +178,7 @@ export const services: Service[] = [
     durationMin: 90,
     priceInr: 0,
     bookable: false,
-    points: ["For schools & communities", "Custom topics", "Enquire on WhatsApp"],
+    points: ["For schools & communities", "Custom topics", `Enquire on ${contact.channel}`],
   },
 ];
 
@@ -193,7 +199,7 @@ export const faqs = [
   },
   {
     q: "Are sessions online or in person?",
-    a: "Sessions are held online by video call so you can join from home. Contact us on WhatsApp to ask about in-person sessions.", // TODO(client): confirm
+    a: `Sessions are held online by video call so you can join from home. Message us on ${contact.channel} to ask about in-person sessions.`, // TODO(client): confirm
   },
   {
     q: "Is what I share kept confidential?",

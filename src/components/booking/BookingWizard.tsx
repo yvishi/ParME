@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarDays, Check, Clock, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { Icon } from "@/components/Icon";
-import { formatInr } from "@/lib/site";
+import { contact, formatInr } from "@/lib/site";
 
 type ServiceLite = { id: string; title: string; short: string; durationMin: number; priceInr: number; icon: string };
 type Step = "service" | "time" | "details";
@@ -260,7 +260,7 @@ function Wizard({ services, initialService }: WizardProps) {
                 <Loader2 className="size-5 animate-spin" aria-hidden /> Checking Priti&apos;s calendar…
               </div>
             ) : byDay.size === 0 ? (
-              <p className="py-12 text-muted">No open slots in the next few weeks. Please message us on WhatsApp.</p>
+              <p className="py-12 text-muted">No open slots in the next few weeks. Please message us on {contact.channel}.</p>
             ) : (
               <>
                 <div className="-mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label="Dates">
