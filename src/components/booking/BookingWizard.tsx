@@ -42,7 +42,20 @@ const holdIsLive = (expiresAtIso: string) => Date.parse(expiresAtIso) > Date.now
 const dayKey = (iso: string, zone: string) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
 
-export function BookingWizard({ services, initialService }: { services: ServiceLite[]; initialService: string | null }) {
+type WizardProps = { services: ServiceLite[]; initialService: string | null };
+
+/**
+ * Cache Components keeps visited routes alive with React <Activity>, so without a key the wizard would
+ * come back with the previous service, slot and form still filled in. `bfcacheId` changes on every fresh
+ * push/replace (a link click) but not on browser back/forward, so a new visit starts clean while "Back"
+ * still restores progress. It doesn't change on search-param-only navigations, so the service is in the key too.
+ */
+export function BookingWizard(props: WizardProps) {
+  const { bfcacheId } = useRouter();
+  return <Wizard key={`${bfcacheId}:${props.initialService ?? ""}`} {...props} />;
+}
+
+function Wizard({ services, initialService }: WizardProps) {
   const router = useRouter();
   const zone = useSyncExternalStore(noopSubscribe, tz, () => "Asia/Kolkata");
   const [step, setStep] = useState<Step>(initialService ? "time" : "service");
