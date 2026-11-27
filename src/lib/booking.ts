@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { availableTimes, bookInvitee, calendlyEnabled } from "./calendly";
 import { createOrder, razorpayEnabled } from "./razorpay";
-import { getService, type Service } from "./site";
+import { contact, getService, type Service } from "./site";
 import { getStore, usingDatabase, type Booking } from "./store";
 
 export const HOLD_MINUTES = 10;
@@ -26,7 +26,7 @@ export class BookingError extends Error {
 function requireBookable(serviceId: string): Service {
   const s = getService(serviceId);
   if (!s || !s.bookable) throw new BookingError("Unknown service", 404);
-  if (integrationStatus().blocked) throw new BookingError("Online booking is being set up. Please contact us on WhatsApp.", 503);
+  if (integrationStatus().blocked) throw new BookingError(`Online booking is being set up. Please message us on ${contact.channel}.`, 503);
   return s;
 }
 

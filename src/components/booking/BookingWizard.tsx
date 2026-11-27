@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarDays, Check, Clock, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { Icon } from "@/components/Icon";
-import { formatInr } from "@/lib/site";
+import { contact, formatInr } from "@/lib/site";
 
 type ServiceLite = { id: string; title: string; short: string; durationMin: number; priceInr: number; icon: string };
 type Step = "service" | "time" | "details";
@@ -42,7 +42,20 @@ const holdIsLive = (expiresAtIso: string) => Date.parse(expiresAtIso) > Date.now
 const dayKey = (iso: string, zone: string) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
 
-export function BookingWizard({ services, initialService }: { services: ServiceLite[]; initialService: string | null }) {
+type WizardProps = { services: ServiceLite[]; initialService: string | null };
+
+/**
+ * Cache Components keeps visited routes alive with React <Activity>, so without a key the wizard would
+ * come back with the previous service, slot and form still filled in. `bfcacheId` changes on every fresh
+ * push/replace (a link click) but not on browser back/forward, so a new visit starts clean while "Back"
+ * still restores progress. It doesn't change on search-param-only navigations, so the service is in the key too.
+ */
+export function BookingWizard(props: WizardProps) {
+  const { bfcacheId } = useRouter();
+  return <Wizard key={`${bfcacheId}:${props.initialService ?? ""}`} {...props} />;
+}
+
+function Wizard({ services, initialService }: WizardProps) {
   const router = useRouter();
   const zone = useSyncExternalStore(noopSubscribe, tz, () => "Asia/Kolkata");
   const [step, setStep] = useState<Step>(initialService ? "time" : "service");
@@ -247,7 +260,7 @@ export function BookingWizard({ services, initialService }: { services: ServiceL
                 <Loader2 className="size-5 animate-spin" aria-hidden /> Checking Priti&apos;s calendar…
               </div>
             ) : byDay.size === 0 ? (
-              <p className="py-12 text-muted">No open slots in the next few weeks. Please message us on WhatsApp.</p>
+              <p className="py-12 text-muted">No open slots in the next few weeks. Please message us on {contact.channel}.</p>
             ) : (
               <>
                 <div className="-mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label="Dates">

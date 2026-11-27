@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { site } from "@/lib/site";
+import { contact, site } from "@/lib/site";
+
+const reachUs = site.phone ? `on ${site.phone}` : `by message on ${contact.channel} (@${site.instagram})`;
 
 // TODO(client): have these reviewed before launch. Razorpay requires Privacy, Terms and Refund pages to be live.
 const updated = "27 November 2026";
@@ -13,7 +15,7 @@ const policies: Record<string, { title: string; sections: { h: string; p: string
       { h: "How we use it", p: "Your details are used only to schedule and prepare for your session, send confirmations and reminders, and contact you about your booking. We do not sell or share your information for marketing." },
       { h: "Who we share it with", p: "We use trusted service providers to run this website: Razorpay (payments), Calendly (scheduling and reminders), and our hosting and database providers. Each receives only what it needs to provide its service." },
       { h: "Confidentiality", p: "Everything discussed in a session is confidential, except where there is a concern for a child's safety or where disclosure is required by law." },
-      { h: "Your choices", p: `You can ask us to see, correct or delete your information at any time by contacting us on ${site.phone}.` },
+      { h: "Your choices", p: `You can ask us to see, correct or delete your information at any time by contacting us ${reachUs}.` },
     ],
   },
   terms: {
@@ -23,7 +25,7 @@ const policies: Record<string, { title: string; sections: { h: string; p: string
       { h: "Bookings", p: "A booking is confirmed once payment is complete and you receive a confirmation. Please join on time; sessions end at the scheduled time even if started late." },
       { h: "Payments", p: "All prices are in Indian Rupees (INR) and include applicable taxes unless stated otherwise. Payments are processed securely by Razorpay." },
       { h: "Conduct", p: "We may decline or end a session if behaviour is abusive or unsafe." },
-      { h: "Contact", p: `Questions about these terms can be sent to us on ${site.phone} or via WhatsApp.` },
+      { h: "Contact", p: `Questions about these terms can be sent to us ${reachUs}.` },
     ],
   },
   refunds: {
@@ -33,7 +35,7 @@ const policies: Record<string, { title: string; sections: { h: string; p: string
       { h: "Cancellations by you", p: "Cancel at least 24 hours before your session for a full refund. Cancellations within 24 hours, or missed sessions, are not refundable, but we will try to offer another time." },
       { h: "Cancellations by us", p: "If we need to cancel, you can choose a new time or a full refund." },
       { h: "How refunds are paid", p: "Refunds are issued to the original payment method through Razorpay and usually reach you within 5–7 working days." },
-      { h: "Payment issues", p: `If money was deducted but you did not receive a confirmation, contact us on ${site.phone} with your payment reference and we will resolve it promptly.` },
+      { h: "Payment issues", p: `If money was deducted but you did not receive a confirmation, contact us ${reachUs} with your payment reference and we will resolve it promptly.` },
     ],
   },
 };

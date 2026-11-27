@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { integrationStatus } from "@/lib/booking";
-import { bookableServices, site } from "@/lib/site";
+import { bookableServices, contact } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Book a session" };
 
@@ -34,8 +34,8 @@ export default function BookPage({ searchParams }: { searchParams: Promise<{ ser
         {status.blocked ? (
           <div className="card p-8 text-center">
             <p className="text-lg text-ink">Online booking is being set up.</p>
-            <a href={site.whatsappHref} className="btn-primary mt-6">
-              Book on WhatsApp
+            <a href={contact.href} target="_blank" rel="noopener" className="btn-primary mt-6">
+              Book on {contact.channel}
             </a>
           </div>
         ) : (

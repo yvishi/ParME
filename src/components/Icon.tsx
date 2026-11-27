@@ -1,3 +1,4 @@
+import { contact } from "@/lib/site";
 import {
   Apple,
   BookOpen,
@@ -45,6 +46,10 @@ export function InstagramIcon({ className }: { className?: string }) {
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
+}
+
+export function ContactIcon({ className }: { className?: string }) {
+  return contact.channel === "WhatsApp" ? <WhatsAppIcon className={className} /> : <InstagramIcon className={className} />;
 }
 
 export function WhatsAppIcon({ className }: { className?: string }) {
