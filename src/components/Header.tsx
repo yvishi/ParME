@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
+import { Logo } from "./Logo";
 
 const nav = [
   { href: "/#concerns", label: "Concerns" },
@@ -18,9 +19,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="group flex flex-col leading-none" onClick={() => setOpen(false)}>
-          <span className="font-serif text-xl font-bold text-brand">{site.name}</span>
-          <span className="font-serif text-sm text-rose italic">{site.brand}</span>
+        <Link href="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <Logo className="size-10 shrink-0 transition group-hover:rotate-12" />
+          <span className="flex flex-col leading-none">
+            <span className="font-serif text-xl font-bold text-brand">{site.name}</span>
+            <span className="font-serif text-sm text-rose italic">{site.brand}</span>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-semibold text-ink/80 md:flex" aria-label="Main">
