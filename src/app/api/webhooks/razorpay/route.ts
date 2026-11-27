@@ -1,0 +1,24 @@
+import { finalizeBooking } from "@/lib/booking";
+import { verifyWebhookSignature } from "@/lib/razorpay";
+import { getStore } from "@/lib/store";
+
+// Backup path: if the parent closes the tab right after paying, Razorpay's webhook still confirms the booking.
+// Configure in Razorpay Dashboard → Webhooks with events: payment.captured, order.paid.
+export async function POST(request: Request) {
+  const raw = await request.text();
+  if (!verifyWebhookSignature(raw, request.headers.get("x-razorpay-signature"))) {
+    return Response.json({ error: "invalid signature" }, { status: 401 });
+  }
+  const event = JSON.parse(raw) as {
+    event: string;
+    payload: { payment?: { entity: { id: string; order_id: string } } };
+  };
+  if (event.event === "payment.captured" || event.event === "order.paid") {
+    const payment = event.payload.payment?.entity;
+    if (payment?.order_id) {
+      const booking = await getStore().getByOrderId(payment.order_id);
+      if (booking) await finalizeBooking(booking.id, payment.id);
+    }
+  }
+  return Response.json({ ok: true });
+}
