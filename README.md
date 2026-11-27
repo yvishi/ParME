@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Parenting Made Easy: Priti Bansal
 
-## Getting Started
+Website and booking system for a parent & child counsellor. Next.js 16 (App Router, Cache Components), Tailwind v4, hosted on Vercel.
 
-First, run the development server:
+## Booking flow
+
+1. Parent picks a service → `GET /api/slots` returns open times from **Calendly** (`event_type_available_times`), minus anything held or booked on this site.
+2. Parent picks a time and enters details → `POST /api/bookings` places a **10-minute hold** in **Neon Postgres** (an exclusion constraint makes overlapping holds impossible) and creates a **Razorpay** order.
+3. Razorpay Checkout (UPI / cards / netbanking) → `POST /api/bookings/verify` checks the signature, then books the slot in Calendly (`POST /invitees`). Calendly sends the invite, meeting link and reminders.
+4. `POST /api/webhooks/razorpay` is a backup that confirms the booking if the parent closes the tab after paying.
+
+If the payment succeeds but Calendly rejects the booking, the row is marked `needs_attention` and the parent is told Priti will follow up.
+Free services (price 0) skip payment.
+
+## Local development
 
 ```bash
+cp .env.example .env.local   # leave values empty for demo mode
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Demo mode (missing keys) uses sample availability, a simulated payment and in-memory storage. It is refused in production.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Branches (git flow)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `main`: production
+- `dev`: integration / development
+- `feature/*`: branched from `dev`, merged back into `dev`
 
-## Learn More
+## Before launch: needed from the client
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Service prices and durations (`src/lib/site.ts`; current prices are placeholders)
+- [ ] Calendly plan with Scheduling API, personal access token, one event type per service
+- [ ] Razorpay account (KYC), API keys, webhook secret
+- [ ] Review of the policy pages (`src/app/policies/[slug]/page.tsx`)
+- [ ] Higher-resolution portrait (current one is cropped from the business card)
+- [ ] Email, Facebook, LinkedIn, city; whether in-person sessions are offered
+- [ ] Domain name
