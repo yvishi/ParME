@@ -26,16 +26,20 @@ export function Footer() {
         <div>
           <p className="text-xs font-bold tracking-[0.16em] text-petal uppercase">Get in touch</p>
           <ul className="mt-4 space-y-3 text-sm">
-            <li>
-              <a href={site.phoneHref} className="inline-flex items-center gap-3 hover:text-petal">
-                <Phone className="size-4" aria-hidden /> {site.phone}
-              </a>
-            </li>
-            <li>
-              <a href={site.whatsappHref} target="_blank" rel="noopener" className="inline-flex items-center gap-3 hover:text-petal">
-                <WhatsAppIcon className="size-4" /> Chat on WhatsApp
-              </a>
-            </li>
+            {site.phone && (
+              <li>
+                <a href={site.phoneHref} className="inline-flex items-center gap-3 hover:text-petal">
+                  <Phone className="size-4" aria-hidden /> {site.phone}
+                </a>
+              </li>
+            )}
+            {site.whatsappHref && (
+              <li>
+                <a href={site.whatsappHref} target="_blank" rel="noopener" className="inline-flex items-center gap-3 hover:text-petal">
+                  <WhatsAppIcon className="size-4" /> Chat on WhatsApp
+                </a>
+              </li>
+            )}
             <li>
               <a href={site.instagramHref} target="_blank" rel="noopener" className="inline-flex items-center gap-3 hover:text-petal">
                 <InstagramIcon className="size-4" /> @{site.instagram}

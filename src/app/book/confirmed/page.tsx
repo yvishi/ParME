@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CalendarCheck, CircleAlert, Clock } from "lucide-react";
-import { WhatsAppIcon } from "@/components/Icon";
-import { formatInr, getService, site } from "@/lib/site";
+import { ContactIcon } from "@/components/Icon";
+import { contact, formatInr, getService } from "@/lib/site";
 import { getStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Booking confirmed", robots: { index: false } };
@@ -58,8 +58,8 @@ async function BookingDetails({ searchParams }: { searchParams: Promise<{ id?: s
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           {booking.rescheduleUrl && <a href={booking.rescheduleUrl} className="btn-secondary">Reschedule</a>}
-          <a href={site.whatsappHref} target="_blank" rel="noopener" className="btn-secondary">
-            <WhatsAppIcon className="size-4" /> Message Priti
+          <a href={contact.href} target="_blank" rel="noopener" className="btn-secondary">
+            <ContactIcon className="size-4" /> Message Priti
           </a>
           <Link href="/" className="btn-primary">Back to home</Link>
         </div>

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, CalendarCheck, Check, Clock, Heart, ShieldCheck, Sparkles } from "lucide-react";
-import { Icon, WhatsAppIcon } from "@/components/Icon";
-import { credentials, faqs, formatInr, problems, services, site, steps } from "@/lib/site";
+import { ContactIcon, Icon } from "@/components/Icon";
+import { contact, credentials, faqs, formatInr, problems, services, site, steps } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -242,8 +242,8 @@ function Services() {
                   </Link>
                 </div>
               ) : (
-                <a href={site.whatsappHref} target="_blank" rel="noopener" className="btn-secondary w-full text-sm">
-                  <WhatsAppIcon className="size-4" /> Enquire on WhatsApp
+                <a href={contact.href} target="_blank" rel="noopener" className="btn-secondary w-full text-sm">
+                  <ContactIcon className="size-4" /> Enquire on {contact.channel}
                 </a>
               )}
             </div>
@@ -294,8 +294,8 @@ function SmartStudio() {
             Dance, cultural and sports workshops designed for early childhood development, because confidence, rhythm
             and teamwork are learned through play.
           </p>
-          <a href={site.whatsappHref} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-brand transition hover:bg-blush">
-            <WhatsAppIcon className="size-4" /> Ask about workshops
+          <a href={contact.href} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-brand transition hover:bg-blush">
+            <ContactIcon className="size-4" /> Ask about workshops
           </a>
         </div>
       </div>
@@ -336,8 +336,8 @@ function ClosingCta() {
           <Link href="/book?service=discovery-call" className="btn-primary">
             Book a free call <ArrowRight className="size-4" aria-hidden />
           </Link>
-          <a href={site.whatsappHref} target="_blank" rel="noopener" className="btn-secondary">
-            <WhatsAppIcon className="size-4" /> WhatsApp Priti
+          <a href={contact.href} target="_blank" rel="noopener" className="btn-secondary">
+            <ContactIcon className="size-4" /> Message Priti on {contact.channel}
           </a>
         </div>
       </div>
