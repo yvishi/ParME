@@ -50,7 +50,7 @@ export const reviews: Review[] = [
     name: "Farah A.",
     city: "Hyderabad",
     child: "Mum of a 6-year-old",
-    serviceId: "behavioural-therapy",
+    serviceId: "behavioural-support",
     serviceLabel: "Behavioural & Social Support",
     rating: 5,
     quote:
