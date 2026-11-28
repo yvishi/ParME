@@ -11,6 +11,8 @@ const nav = [
   { href: "/#about", label: "About Priti" },
   { href: "/#services", label: "Services" },
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#gallery", label: "Gallery" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -27,7 +29,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-semibold text-ink/80 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 text-sm font-semibold text-ink/80 lg:flex" aria-label="Main">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="transition hover:text-brand">
               {n.label}
@@ -41,7 +43,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="rounded-full p-2 text-brand md:hidden"
+            className="rounded-full p-2 text-brand lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -52,7 +54,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-line bg-white px-4 pt-2 pb-5 md:hidden" aria-label="Mobile">
+        <nav className="border-t border-line bg-white px-4 pt-2 pb-5 lg:hidden" aria-label="Mobile">
           {nav.map((n) => (
             <Link
               key={n.href}
