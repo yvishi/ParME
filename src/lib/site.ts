@@ -41,7 +41,7 @@ export const problems: Problem[] = [
     title: "Tantrums & meltdowns",
     body: "Daily power struggles, crying spells and outbursts that leave everyone exhausted.",
     icon: "Flame",
-    service: "behavioural-therapy",
+    service: "behavioural-support",
   },
   {
     title: "Screen time battles",
@@ -59,7 +59,7 @@ export const problems: Problem[] = [
     title: "Shyness & making friends",
     body: "A child who struggles to join in, share, or speak up with other children and adults.",
     icon: "Users",
-    service: "behavioural-therapy",
+    service: "behavioural-support",
   },
   {
     title: "Starting school",
@@ -77,7 +77,7 @@ export const problems: Problem[] = [
     title: "Hitting, biting & aggression",
     body: "Behaviour at home or school that worries you, and isn't changing with scolding.",
     icon: "Hand",
-    service: "behavioural-therapy",
+    service: "behavioural-support",
   },
   {
     title: "Milestones & development",
@@ -130,8 +130,8 @@ export const services: Service[] = [
     points: ["Routines, screen time, sleep", "Positive discipline", "A written action plan"],
   },
   {
-    id: "behavioural-therapy",
-    title: "Child Behavioural & Social Therapy",
+    id: "behavioural-support",
+    title: "Child Behaviour & Social Skills Support",
     short: "Gentle, play-based support for tantrums, aggression, shyness and social skills.",
     description:
       "Play-based sessions that help children name their feelings, manage big emotions and build friendships, with guidance for parents.",
@@ -207,7 +207,7 @@ export const faqs = [
   },
   {
     q: "Does my child need to attend the session?",
-    a: "Not for parent counselling. For behavioural therapy and school readiness, Priti will let you know when to bring your child.",
+    a: "Not for parent counselling. For behaviour & social skills support and school readiness, Priti will let you know when to bring your child.",
   },
   {
     q: "Can I reschedule or cancel?",
