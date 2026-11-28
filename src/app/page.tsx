@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, CalendarCheck, Check, Clock, Heart, ShieldCheck, Sparkles } from "lucide-react";
 import { ContactIcon, Icon } from "@/components/Icon";
+import { Gallery } from "@/components/Gallery";
+import { Reviews } from "@/components/Reviews";
 import { contact, credentials, faqs, formatInr, problems, services, site, steps } from "@/lib/site";
 
 export default function Home() {
@@ -13,6 +15,8 @@ export default function Home() {
       <About />
       <Services />
       <HowItWorks />
+      <Reviews />
+      <Gallery />
       <SmartStudio />
       <Faq />
       <ClosingCta />
