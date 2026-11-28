@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Story time: photo coming soon">
+  <defs>
+    <linearGradient id="g4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1f4"/>
+      <stop offset="1" stop-color="#f9cfd9"/>
+    </linearGradient>
+    <radialGradient id="g4glow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g4bg)"/>
+  <circle cx="128" cy="242" r="150" fill="#ffffff" opacity="0.28"/>
+  <circle cx="636" cy="844" r="190" fill="#ffffff" opacity="0.22"/>
+  <circle cx="400" cy="420" r="300" fill="url(#g4glow)"/>
+  <circle cx="400" cy="420" r="128" fill="#ffffff" opacity="0.7"/>
+  <g transform="translate(400 420) scale(1.55)" fill="#d6336c" color="#d6336c" opacity="0.88"><path d="M-50 -30 C-30 -40 -10 -38 0 -28 C10 -38 30 -40 50 -30 L50 34 C30 26 10 28 0 38 C-10 28 -30 26 -50 34 Z"/><path d="M0 -28 L0 38" stroke="#fff6f9" stroke-width="4"/></g>
+  <text x="400" y="680" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="54" font-weight="700" fill="#5c0a2e">Story time</text>
+  <rect x="270" y="728" width="260" height="52" rx="26" fill="#ffffff" opacity="0.75"/>
+  <text x="400" y="762" text-anchor="middle" font-family="'Nunito', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#a3164f">PHOTO COMING SOON</text>
+</svg>
