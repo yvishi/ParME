@@ -32,6 +32,7 @@ async function BookingDetails({ searchParams }: { searchParams: Promise<{ id?: s
 
   const ok = booking.status === "confirmed";
   const processing = booking.status === "processing";
+  const released = booking.status === "released";
 
   return (
       <div className="card p-8 text-center sm:p-12">
@@ -39,14 +40,16 @@ async function BookingDetails({ searchParams }: { searchParams: Promise<{ id?: s
           {ok ? <CalendarCheck className="size-8" aria-hidden /> : processing ? <Clock className="size-8" aria-hidden /> : <CircleAlert className="size-8" aria-hidden />}
         </span>
         <h1 className="mt-6 font-serif text-3xl font-bold text-plum">
-          {ok ? "You're booked!" : processing ? "Confirming your booking…" : "Payment received"}
+          {ok ? "You're booked!" : processing ? "Confirming your booking…" : released ? "We couldn't book that time" : "Payment received"}
         </h1>
         <p className="mt-3 text-muted">
           {ok
             ? `Thank you, ${booking.name.split(" ")[0]}. A calendar invite with the meeting link is on its way to ${booking.email}.`
             : processing
               ? "This usually takes a few seconds. Refresh the page in a moment."
-              : "Your payment is safe. We couldn't add the session to the calendar automatically, so Priti will contact you within one working day to confirm a time."}
+              : released
+                ? "That slot couldn't be added to the calendar, so you haven't been charged. If money left your account, Razorpay returns it automatically within 5–7 working days. Please pick another time or message Priti."
+                : "Your payment is safe. We couldn't add the session to the calendar automatically, so Priti will contact you within one working day to confirm a time."}
         </p>
 
         <dl className="mx-auto mt-8 max-w-sm space-y-3 rounded-2xl bg-blush-soft p-5 text-left text-sm">
@@ -57,11 +60,15 @@ async function BookingDetails({ searchParams }: { searchParams: Promise<{ id?: s
         </dl>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          {booking.rescheduleUrl && <a href={booking.rescheduleUrl} className="btn-secondary">Reschedule</a>}
+          {ok && booking.rescheduleUrl && <a href={booking.rescheduleUrl} className="btn-secondary">Reschedule</a>}
           <a href={contact.href} target="_blank" rel="noopener" className="btn-secondary">
             <ContactIcon className="size-4" /> Message Priti
           </a>
-          <Link href="/" className="btn-primary">Back to home</Link>
+          {released ? (
+            <Link href="/book" className="btn-primary">Pick another time</Link>
+          ) : (
+            <Link href="/" className="btn-primary">Back to home</Link>
+          )}
         </div>
       </div>
   );

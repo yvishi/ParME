@@ -5,7 +5,8 @@ export type BookingStatus =
   | "held" // slot reserved, waiting for payment
   | "processing" // payment verified, booking in Calendly
   | "confirmed" // booked in Calendly
-  | "needs_attention" // paid but Calendly booking failed: counsellor follows up
+  | "needs_attention" // money may have been taken but the booking is not in Calendly: counsellor follows up
+  | "released" // couldn't book, so the payment was never captured; Razorpay refunds it automatically
   | "expired"; // hold timed out without payment
 
 export type Booking = {
