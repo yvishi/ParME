@@ -12,7 +12,7 @@ function eventTypeUri(service: Service) {
 }
 
 async function calendly<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(API + path, {
+  const res = await fetch(path.startsWith("https://") ? path : API + path, {
     ...init,
     headers: {
       Authorization: `Bearer ${process.env.CALENDLY_TOKEN}`,
@@ -67,6 +67,12 @@ export async function bookInvitee(
 
   const data = await calendly<{ resource: CreatedInvitee }>("/invitees", { method: "POST", body: JSON.stringify(body) });
   return data.resource;
+}
+
+/** Cancels a scheduled event (rollback when the payment can't be captured). Calendly emails the invitee. */
+export async function cancelEvent(eventUri: string, reason: string): Promise<void> {
+  if (!calendlyEnabled() || eventUri.startsWith("demo:")) return;
+  await calendly(`${eventUri}/cancellation`, { method: "POST", body: JSON.stringify({ reason }) });
 }
 
 // ---------- Demo availability (no Calendly token configured) ----------

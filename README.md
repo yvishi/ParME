@@ -6,8 +6,8 @@ Website and booking system for a parent & child counsellor. Next.js 16 (App Rout
 
 1. Parent picks a service → `GET /api/slots` returns open times from **Calendly** (`event_type_available_times`), minus anything held or booked on this site.
 2. Parent picks a time and enters details → `POST /api/bookings` places a **10-minute hold** in **Neon Postgres** (an exclusion constraint makes overlapping holds impossible) and creates a **Razorpay** order.
-3. Razorpay Checkout (UPI / cards / netbanking) → `POST /api/bookings/verify` checks the signature, then books the slot in Calendly (`POST /invitees`). Calendly sends the invite, meeting link and reminders.
-4. `POST /api/webhooks/razorpay` is a backup that confirms the booking if the parent closes the tab after paying.
+3. Razorpay Checkout (UPI / cards / netbanking) → `POST /api/bookings/verify` checks the signature of the **authorized** (not yet captured) payment, books the slot in Calendly (`POST /invitees`), and only then **captures** the payment. If Calendly fails the payment is never captured and Razorpay refunds it automatically; if capture fails the Calendly event is cancelled. Calendly sends the invite, meeting link and reminders.
+4. `POST /api/webhooks/razorpay` is a backup (`payment.authorized` event) that books and captures if the parent closes the tab after paying.
 
 If the payment succeeds but Calendly rejects the booking, the row is marked `needs_attention` and the parent is told Priti will follow up.
 Free services (price 0) skip payment.
