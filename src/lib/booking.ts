@@ -1,18 +1,19 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { availableTimes, bookInvitee, calendlyEnabled, cancelEvent } from "./calendly";
+import { availableTimes, bookEvent, calendarEnabled, cancelCalendarEvent } from "./calendar";
+import { confirmationEmail, ownerAlertEmail, ownerNewBookingEmail, releasedEmail, trySend } from "./email";
 import { capturePayment, createOrder, razorpayEnabled } from "./razorpay";
 import { contact, getService, type Service } from "./site";
 import { getStore, usingDatabase, type Booking } from "./store";
 
 export const HOLD_MINUTES = 10;
-export const BOOKING_WINDOW_DAYS = 21; // Calendly allows up to 31
+export const BOOKING_WINDOW_DAYS = 21;
 const MIN_NOTICE_MINUTES = 120;
 
-/** Demo mode fills in missing Calendly / Razorpay / DB config locally. Never allowed in production. */
+/** Demo mode fills in missing Google / Razorpay / DB config locally. Never allowed in production. */
 export function integrationStatus() {
-  const demo = { calendly: !calendlyEnabled(), razorpay: !razorpayEnabled(), database: !usingDatabase() };
-  const anyDemo = demo.calendly || demo.razorpay || demo.database;
+  const demo = { calendar: !calendarEnabled(), razorpay: !razorpayEnabled(), database: !usingDatabase() };
+  const anyDemo = demo.calendar || demo.razorpay || demo.database;
   const isProd = process.env.VERCEL_ENV === "production";
   return { demo, anyDemo, blocked: anyDemo && isProd };
 }
@@ -40,7 +41,7 @@ export async function getSlots(serviceId: string) {
     availableTimes(service, from, to),
     getStore().activeRanges(from.toISOString(), to.toISOString()),
   ]);
-  // Hide slots that overlap a hold or booking made through this site but not yet visible in Calendly.
+  // Hide slots held on this site (holds aren't on the calendar until paid).
   return times.filter((t) => {
     const end = addMin(t, service.durationMin);
     return !taken.some((r) => Date.parse(t) < Date.parse(r.end) && Date.parse(r.start) < Date.parse(end));
@@ -98,13 +99,20 @@ export async function createHold(input: HoldInput) {
  * Idempotent: only one caller wins the transition to "processing".
  *
  * Order of operations keeps payment and booking all-or-nothing:
- *   1. book the slot in Calendly   → fails: don't capture; Razorpay refunds the authorization automatically
- *   2. capture the payment         → fails: cancel the Calendly event
- *   3. confirmed
+ *   1. put the session on the calendar → fails: don't capture; Razorpay refunds the authorization automatically
+ *   2. capture the payment             → fails: delete the calendar event
+ *   3. confirmed, then emails go out (an email failure never undoes a booking)
  */
 export async function finalizeBooking(bookingId: string, paymentId: string | null): Promise<Booking> {
   const store = getStore();
   const release = (note: string) => store.update(bookingId, { status: "released", note: note.slice(0, 500) });
+  const finish = async () => {
+    const b = (await store.get(bookingId))!;
+    if (b.status === "confirmed") await Promise.all([trySend(confirmationEmail(b)), trySend(ownerNewBookingEmail(b))]);
+    if (b.status === "released") await Promise.all([trySend(releasedEmail(b)), trySend(ownerAlertEmail(b))]);
+    if (b.status === "needs_attention") await trySend(ownerAlertEmail(b));
+    return b;
+  };
 
   let won = false;
   try {
@@ -112,11 +120,12 @@ export async function finalizeBooking(bookingId: string, paymentId: string | nul
     won = await store.transition(bookingId, ["held", "expired"], "processing", paymentId ? { razorpayPaymentId: paymentId } : {});
   } catch {
     // Slot was re-taken after the hold expired (exclusion constraint). Nothing captured, so nothing to refund by hand.
-    await store.update(bookingId, {
-      status: "released",
+    // Also a transition, so only one caller (browser or webhook) sends the emails.
+    const released = await store.transition(bookingId, ["held", "expired"], "released", {
       razorpayPaymentId: paymentId,
       note: "Paid after the hold expired and the slot was taken. Payment not captured; Razorpay refunds it.",
     });
+    if (released) return finish();
   }
 
   const current = await store.get(bookingId);
@@ -124,41 +133,37 @@ export async function finalizeBooking(bookingId: string, paymentId: string | nul
   if (!won) return current;
   const service = getService(current.serviceId)!;
 
-  // 1. Book in Calendly.
-  let inv;
+  // 1. Put it on the calendar (also emails the Google invite with the Meet link).
+  let ev;
   try {
-    inv = await bookInvitee(service, current);
+    ev = await bookEvent(service, current);
   } catch (e) {
-    console.error("[booking] Calendly booking failed; payment left uncaptured", bookingId, e);
-    await release(`Calendly booking failed, payment not captured: ${(e as Error).message}`);
-    return (await store.get(bookingId))!;
+    console.error("[booking] Calendar booking failed; payment left uncaptured", bookingId, e);
+    await release(`Calendar booking failed, payment not captured: ${(e as Error).message}`);
+    return finish();
   }
-  await store.update(bookingId, {
-    calendlyInviteeUri: inv.uri,
-    cancelUrl: inv.cancel_url || null,
-    rescheduleUrl: inv.reschedule_url || null,
-  });
+  await store.update(bookingId, { calendarEventId: ev.eventId, meetLink: ev.meetLink });
 
   // 2. Take the money.
   if (paymentId && current.amountInr > 0) {
     try {
       await capturePayment(paymentId, current.amountInr);
     } catch (e) {
-      console.error("[booking] Capture failed; cancelling Calendly event", bookingId, e);
+      console.error("[booking] Capture failed; deleting calendar event", bookingId, e);
       try {
-        await cancelEvent(inv.event, "Payment could not be completed");
-        await release(`Capture failed, Calendly event cancelled: ${(e as Error).message}`);
+        await cancelCalendarEvent(ev.eventId);
+        await release(`Capture failed, calendar event deleted: ${(e as Error).message}`);
       } catch (e2) {
         await store.update(bookingId, {
           status: "needs_attention",
-          note: `Capture failed AND Calendly cancel failed. Booked but unpaid: ${(e as Error).message} / ${(e2 as Error).message}`.slice(0, 500),
+          note: `Capture failed AND calendar delete failed. Booked but unpaid: ${(e as Error).message} / ${(e2 as Error).message}`.slice(0, 500),
         });
       }
-      return (await store.get(bookingId))!;
+      return finish();
     }
   }
 
   // 3. Done.
   await store.update(bookingId, { status: "confirmed" });
-  return (await store.get(bookingId))!;
+  return finish();
 }

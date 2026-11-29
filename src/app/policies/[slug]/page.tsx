@@ -13,7 +13,7 @@ const policies: Record<string, { title: string; sections: { h: string; p: string
     sections: [
       { h: "What we collect", p: "When you book a session we collect your name, email, phone number, your child's age and anything you choose to tell us about your concern. Payments are processed by Razorpay; we never see or store your card or bank details." },
       { h: "How we use it", p: "Your details are used only to schedule and prepare for your session, send confirmations and reminders, and contact you about your booking. We do not sell or share your information for marketing." },
-      { h: "Who we share it with", p: "We use trusted service providers to run this website: Razorpay (payments), Calendly (scheduling and reminders), and our hosting and database providers. Each receives only what it needs to provide its service." },
+      { h: "Who we share it with", p: "We use trusted service providers to run this website: Razorpay (payments), Google (Calendar, Meet and Gmail, for scheduling, video sessions and emails), and our hosting and database providers. Each receives only what it needs to provide its service." },
       { h: "Confidentiality", p: "Everything discussed in a session is confidential, except where there is a concern for a child's safety or where disclosure is required by law." },
       { h: "Your choices", p: `You can ask us to see, correct or delete your information at any time by contacting us ${reachUs}.` },
     ],

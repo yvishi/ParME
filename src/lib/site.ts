@@ -96,8 +96,6 @@ export type Service = {
   durationMin: number;
   priceInr: number; // 0 = free, skips payment
   bookable: boolean;
-  /** env var holding the Calendly event type URI for this service */
-  calendlyEnv?: string;
   points: string[];
 };
 
@@ -113,7 +111,6 @@ export const services: Service[] = [
     durationMin: 15,
     priceInr: 0,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_DISCOVERY_CALL",
     points: ["15 minutes on video or phone", "No preparation needed", "No obligation"],
   },
   {
@@ -126,7 +123,6 @@ export const services: Service[] = [
     durationMin: 50,
     priceInr: 2000,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_PARENT_COUNSELLING",
     points: ["Routines, screen time, sleep", "Positive discipline", "A written action plan"],
   },
   {
@@ -139,7 +135,6 @@ export const services: Service[] = [
     durationMin: 45,
     priceInr: 1800,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_BEHAVIOURAL_THERAPY",
     points: ["Emotional regulation", "Social confidence", "Parent follow-up notes"],
   },
   {
@@ -152,7 +147,6 @@ export const services: Service[] = [
     durationMin: 45,
     priceInr: 2000,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_NUTRITION_GUIDANCE",
     points: ["Milestone check-in", "Picky-eating strategies", "Meal & routine ideas"],
   },
   {
@@ -165,7 +159,6 @@ export const services: Service[] = [
     durationMin: 45,
     priceInr: 2000,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_SCHOOL_READINESS",
     points: ["Readiness assessment", "Separation-anxiety tips", "Home activity plan"],
   },
   {

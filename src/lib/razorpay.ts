@@ -6,7 +6,7 @@ export const razorpayEnabled = () => Boolean(process.env.RAZORPAY_KEY_ID && proc
 export type Order = { id: string; amount: number; currency: string };
 
 /**
- * Payments are authorized first and only captured once the Calendly booking succeeds.
+ * Payments are authorized first and only captured once the calendar booking succeeds.
  * Anything left uncaptured after this many minutes is refunded by Razorpay automatically (min 12, max 7200).
  */
 export const MANUAL_CAPTURE_EXPIRY_MINUTES = 60;

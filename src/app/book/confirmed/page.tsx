@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { CalendarCheck, CircleAlert, Clock } from "lucide-react";
+import { CalendarCheck, CircleAlert, Clock, Video } from "lucide-react";
 import { ContactIcon } from "@/components/Icon";
 import { contact, formatInr, getService } from "@/lib/site";
 import { getStore } from "@/lib/store";
@@ -44,7 +44,7 @@ async function BookingDetails({ searchParams }: { searchParams: Promise<{ id?: s
         </h1>
         <p className="mt-3 text-muted">
           {ok
-            ? `Thank you, ${booking.name.split(" ")[0]}. A calendar invite with the meeting link is on its way to ${booking.email}.`
+            ? `Thank you, ${booking.name.split(" ")[0]}. A confirmation email and a Google Calendar invite with the Meet link are on their way to ${booking.email}.`
             : processing
               ? "This usually takes a few seconds. Refresh the page in a moment."
               : released
@@ -60,7 +60,7 @@ async function BookingDetails({ searchParams }: { searchParams: Promise<{ id?: s
         </dl>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          {ok && booking.rescheduleUrl && <a href={booking.rescheduleUrl} className="btn-secondary">Reschedule</a>}
+          {ok && booking.meetLink && <a href={booking.meetLink} target="_blank" rel="noopener" className="btn-secondary"><Video className="size-4" aria-hidden /> Google Meet link</a>}
           <a href={contact.href} target="_blank" rel="noopener" className="btn-secondary">
             <ContactIcon className="size-4" /> Message Priti
           </a>
