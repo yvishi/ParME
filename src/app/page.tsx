@@ -151,23 +151,30 @@ function About() {
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 sm:px-6 md:grid-cols-2 md:py-28">
         <div className="order-2 md:order-1">
           <span className="eyebrow">About Priti</span>
-          <h2 className="section-title mt-4">Three decades with young children, and their parents</h2>
+          <h2 className="section-title mt-4">A mother of three who built a gentler kind of preschool</h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Priti Bansal has spent more than 30 years in preschool and early childhood education. As Principal of
-              Smart Kids Academy, she works with young children and their families every day, through the questions
-              and worries the early years bring.
+              As a mother of three, Priti saw how preschools around her treated every child the same way, and
+              too often kept them in line with scolding and fear. She felt strongly that young children deserve
+              better, so she started her own preschool: Smart Kids Academy.
             </p>
             <p>
-              Today she guides parents of children under 10 through early development, and supports children with
-              social, behavioural and nutrition counselling. Her approach is warm, practical and free of judgement:
-              you leave every session knowing what to try next.
+              At Smart Kids Academy, children are nurtured with love and understood as individuals. Priti and her
+              team take the time to get to know each child and patiently adapt how they teach to suit them. For more
+              than 30 years it has been a trusted name in early education, and a rock-solid foundation for children
+              going on to the leading schools nearby.
+            </p>
+            <p>
+              Today Priti also guides parents of children under 10 through early development, and supports children
+              with social, behavioural and nutrition counselling. Her approach is warm, practical and free of
+              judgement: you leave every session knowing what to try next.
             </p>
           </div>
           <ul className="mt-8 space-y-4">
             {[
+              "Founder & owner of Smart Kids Academy preschool",
               "30+ years in preschool & early childhood education",
-              "Preschool Principal (Smart Kids Academy) & educator",
+              "Mother of three",
               "Parent & child development mentor",
               "Founder of Smart Studio: dance, cultural & sports workshops",
             ].map((item) => (
@@ -196,7 +203,7 @@ function About() {
               behavioural and nutrition counselling.
             </blockquote>
             <p className="mt-4 text-center text-sm font-bold tracking-[0.14em] text-rose uppercase">
-              Priti Bansal · Smart Kids Academy
+              Priti Bansal · Founder, Smart Kids Academy
             </p>
           </div>
         </div>
