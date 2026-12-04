@@ -1,4 +1,4 @@
-import { finalizeBooking } from "@/lib/booking";
+import { BookingError, finalizeBooking } from "@/lib/booking";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 import { getStore } from "@/lib/store";
 
@@ -18,7 +18,13 @@ export async function POST(request: Request) {
     const payment = event.payload.payment?.entity;
     if (payment?.order_id) {
       const booking = await getStore().getByOrderId(payment.order_id);
-      if (booking) await finalizeBooking(booking.id, payment.id);
+      try {
+        if (booking) await finalizeBooking(booking.id, payment.id);
+      } catch (e) {
+        // A non-2xx makes Razorpay retry the webhook later (e.g. after a deploy that knows this session type).
+        if (e instanceof BookingError) return Response.json({ error: e.message }, { status: e.status });
+        throw e;
+      }
     }
   }
   return Response.json({ ok: true });

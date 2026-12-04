@@ -114,6 +114,17 @@ export async function finalizeBooking(bookingId: string, paymentId: string | nul
     return b;
   };
 
+  // Look the session up before claiming the booking. A server running other code (an older deploy, or local dev
+  // sharing this database) may not know it. Leave the booking untouched so a server that does know it can finish;
+  // if none does, the hold lapses and Razorpay refunds the uncaptured payment on its own.
+  const before = await store.get(bookingId);
+  if (!before) throw new BookingError("Booking not found", 404);
+  const service = getService(before.serviceId);
+  if (!service) {
+    console.error("[booking] Session type not known on this server; leaving booking untouched", bookingId, before.serviceId);
+    throw new BookingError("We couldn't confirm this session right now. Your payment has not been taken.", 503);
+  }
+
   let won = false;
   try {
     // "expired" is allowed: if the parent paid just after the hold lapsed we still try to book the slot.
@@ -131,7 +142,6 @@ export async function finalizeBooking(bookingId: string, paymentId: string | nul
   const current = await store.get(bookingId);
   if (!current) throw new BookingError("Booking not found", 404);
   if (!won) return current;
-  const service = getService(current.serviceId)!;
 
   // 1. Put it on the calendar (also emails the Google invite with the Meet link).
   let ev;
