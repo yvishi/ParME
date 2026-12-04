@@ -166,6 +166,20 @@ export function ownerAlertEmail(b: Booking) {
   return { to: ownerEmail(), subject, html, text };
 }
 
+/** One-tap sign-in link for the availability page. */
+export function adminLoginEmail(to: string, link: string, minutes: number) {
+  const subject = `Sign in to manage your availability`;
+  const html = layout(
+    "Manage your availability",
+    `<p>Tap the button to open your availability page. The link works for ${minutes} minutes.</p>${button(link, "Open my availability")}
+<p style="font-size:13px;color:#7b5b69">If you didn't ask for this, you can ignore this email. Nobody can sign in without it.</p>`,
+  );
+  const text = `Open your availability page (the link works for ${minutes} minutes):\n${link}\n\nIf you didn't ask for this, you can ignore this email.`;
+  return { to, subject, html, text };
+}
+
+export const adminLoginUrl = (token: string) => `${siteUrl()}/admin/auth?t=${encodeURIComponent(token)}`;
+
 /** Sends without ever throwing: an email problem must not undo a booking. */
 export async function trySend(mail: { to: string; subject: string; html: string; text: string }): Promise<boolean> {
   if (!mail.to) {
