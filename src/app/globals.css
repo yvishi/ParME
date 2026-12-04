@@ -76,3 +76,8 @@ body {
     animation: none !important;
   }
 }
+
+/* Stop the page scrolling behind the full-screen photo viewer. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
