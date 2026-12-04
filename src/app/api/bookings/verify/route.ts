@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { finalizeBooking } from "@/lib/booking";
+import { BookingError, finalizeBooking } from "@/lib/booking";
 import { verifyPaymentSignature } from "@/lib/razorpay";
 import { getStore } from "@/lib/store";
 
@@ -22,6 +22,11 @@ export async function POST(request: Request) {
   if (!verifyPaymentSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
     return Response.json({ error: "Payment could not be verified" }, { status: 400 });
   }
-  const done = await finalizeBooking(bookingId, razorpay_payment_id);
-  return Response.json({ bookingId: done.id, status: done.status });
+  try {
+    const done = await finalizeBooking(bookingId, razorpay_payment_id);
+    return Response.json({ bookingId: done.id, status: done.status });
+  } catch (e) {
+    if (e instanceof BookingError) return Response.json({ error: e.message }, { status: e.status });
+    throw e;
+  }
 }
