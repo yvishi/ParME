@@ -22,7 +22,7 @@ export default function BookPage({ searchParams }: { searchParams: Promise<{ ser
         {status.anyDemo && !status.blocked && (
           <p className="mt-6 rounded-2xl border border-dashed border-rose-light bg-white px-4 py-3 text-sm text-brand">
             <strong>Demo mode:</strong> using sample{" "}
-            {[status.demo.calendly && "availability", status.demo.razorpay && "payments", status.demo.database && "storage"]
+            {[status.demo.calendar && "availability", status.demo.razorpay && "payments", status.demo.database && "storage"]
               .filter(Boolean)
               .join(", ")}
             . No real bookings or charges are made. Add the missing keys in <code>.env.local</code> to go live.

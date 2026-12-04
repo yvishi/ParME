@@ -29,9 +29,9 @@ export const contact = site.whatsappHref
 
 export const credentials = [
   { value: "30+", label: "years in preschool & early childhood education" },
-  { value: "Principal", label: "Smart Kids Academy preschool" },
+  { value: "Founder", label: "Smart Kids Academy preschool" },
   { value: "Under 10", label: "the age group she specialises in" },
-  { value: "Founder", label: "Smart Studio: dance, culture & sports" },
+  { value: "Mother of 3", label: "she has raised three children herself" },
 ];
 
 export type Problem = { title: string; body: string; icon: string; service: string };
@@ -96,8 +96,6 @@ export type Service = {
   durationMin: number;
   priceInr: number; // 0 = free, skips payment
   bookable: boolean;
-  /** env var holding the Calendly event type URI for this service */
-  calendlyEnv?: string;
   points: string[];
 };
 
@@ -113,7 +111,6 @@ export const services: Service[] = [
     durationMin: 15,
     priceInr: 0,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_DISCOVERY_CALL",
     points: ["15 minutes on video or phone", "No preparation needed", "No obligation"],
   },
   {
@@ -124,9 +121,8 @@ export const services: Service[] = [
       "A confidential session to talk through what's happening at home and leave with practical, age-appropriate strategies.",
     icon: "MessagesSquare",
     durationMin: 50,
-    priceInr: 1500,
+    priceInr: 2000,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_PARENT_COUNSELLING",
     points: ["Routines, screen time, sleep", "Positive discipline", "A written action plan"],
   },
   {
@@ -139,7 +135,6 @@ export const services: Service[] = [
     durationMin: 45,
     priceInr: 1800,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_BEHAVIOURAL_THERAPY",
     points: ["Emotional regulation", "Social confidence", "Parent follow-up notes"],
   },
   {
@@ -150,9 +145,8 @@ export const services: Service[] = [
       "Review your child's development and eating habits, and get simple routines and food ideas that work for your family.",
     icon: "Apple",
     durationMin: 45,
-    priceInr: 1500,
+    priceInr: 2000,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_NUTRITION_GUIDANCE",
     points: ["Milestone check-in", "Picky-eating strategies", "Meal & routine ideas"],
   },
   {
@@ -163,9 +157,8 @@ export const services: Service[] = [
       "An assessment of social, emotional and early-learning readiness, with activities to practise at home before school starts.",
     icon: "BookOpen",
     durationMin: 45,
-    priceInr: 1500,
+    priceInr: 2000,
     bookable: true,
-    calendlyEnv: "CALENDLY_EVENT_SCHOOL_READINESS",
     points: ["Readiness assessment", "Separation-anxiety tips", "Home activity plan"],
   },
   {
