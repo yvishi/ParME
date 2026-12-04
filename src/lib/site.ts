@@ -175,19 +175,6 @@ export const services: Service[] = [
     bookable: false,
     points: ["For schools & communities", "Custom topics", `Enquire on ${contact.channel}`],
   },
-  {
-    // TODO: remove once live payments are verified. Open /book?service=payment-test to use it.
-    id: "payment-test",
-    title: "Payment Test (internal)",
-    short: "Internal ₹10 booking for testing live payments. Not shown on the site.",
-    description: "Internal test session.",
-    icon: "PhoneCall",
-    durationMin: 15,
-    priceInr: 10,
-    bookable: true,
-    hidden: true,
-    points: [],
-  },
 ];
 
 export const listedServices = services.filter((s) => !s.hidden);
