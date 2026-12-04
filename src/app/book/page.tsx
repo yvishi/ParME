@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { integrationStatus } from "@/lib/booking";
-import { bookableServices, contact } from "@/lib/site";
+import { bookableServices, contact, getService } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Book a session" };
 
@@ -56,10 +56,13 @@ export default function BookPage({ searchParams }: { searchParams: Promise<{ ser
 
 async function Wizard({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;
-  const initial = bookableServices.some((s) => s.id === service) ? service! : null;
+  // A hidden service (e.g. the internal payment test) is offered only when its direct link is opened.
+  const hidden = service ? getService(service) : undefined;
+  const offered = hidden?.hidden && hidden.bookable ? [hidden, ...bookableServices] : bookableServices;
+  const initial = offered.some((s) => s.id === service) ? service! : null;
   return (
     <BookingWizard
-      services={bookableServices.map(({ id, title, short, durationMin, priceInr, icon }) => ({
+      services={offered.map(({ id, title, short, durationMin, priceInr, icon }) => ({
         id,
         title,
         short,

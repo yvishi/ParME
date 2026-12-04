@@ -4,7 +4,7 @@ import { ArrowRight, Award, CalendarCheck, Check, Clock, Heart, ShieldCheck, Spa
 import { ContactIcon, Icon } from "@/components/Icon";
 import { Gallery } from "@/components/Gallery";
 import { Reviews } from "@/components/Reviews";
-import { contact, credentials, faqs, formatInr, problems, services, site, steps } from "@/lib/site";
+import { contact, credentials, faqs, formatInr, listedServices, problems, site, steps } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -221,7 +221,7 @@ function Services() {
         body="Book a private online session, or bring Priti to your school or parent group."
       />
       <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((s) => (
+        {listedServices.map((s) => (
           <article key={s.id} className="card flex flex-col p-7">
             <div className="flex items-start justify-between gap-4">
               <span className="grid size-14 place-items-center rounded-full bg-blush text-brand">
