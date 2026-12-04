@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "google:auth": "node scripts/google-auth.mjs"
+    "google:auth": "node scripts/google-auth.mjs",
+    "gallery:import": "node scripts/import-gallery.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
