@@ -96,6 +96,8 @@ export type Service = {
   durationMin: number;
   priceInr: number; // 0 = free, skips payment
   bookable: boolean;
+  /** Not listed anywhere on the site; bookable only through a direct /book?service=<id> link. */
+  hidden?: boolean;
   points: string[];
 };
 
@@ -133,7 +135,7 @@ export const services: Service[] = [
       "Play-based sessions that help children name their feelings, manage big emotions and build friendships, with guidance for parents.",
     icon: "HeartHandshake",
     durationMin: 45,
-    priceInr: 1800,
+    priceInr: 2000,
     bookable: true,
     points: ["Emotional regulation", "Social confidence", "Parent follow-up notes"],
   },
@@ -173,9 +175,24 @@ export const services: Service[] = [
     bookable: false,
     points: ["For schools & communities", "Custom topics", `Enquire on ${contact.channel}`],
   },
+  {
+    // TODO: remove once live payments are verified. Open /book?service=payment-test to use it.
+    id: "payment-test",
+    title: "Payment Test (internal)",
+    short: "Internal ₹10 booking for testing live payments. Not shown on the site.",
+    description: "Internal test session.",
+    icon: "PhoneCall",
+    durationMin: 15,
+    priceInr: 10,
+    bookable: true,
+    hidden: true,
+    points: [],
+  },
 ];
 
-export const bookableServices = services.filter((s) => s.bookable);
+export const listedServices = services.filter((s) => !s.hidden);
+
+export const bookableServices = listedServices.filter((s) => s.bookable);
 export const getService = (id: string) => services.find((s) => s.id === id);
 
 export const steps = [
